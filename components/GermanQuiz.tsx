@@ -80,7 +80,7 @@ export default function GermanQuiz({ onComplete }: { onComplete: () => void }) {
   const circumference = Math.PI * radius;
 
   return (
-    <div className="flex flex-col items-center p-6 bg-gray-900 text-white rounded-xl max-w-md mx-auto mt-10 relative">
+    <div className="flex flex-col items-center p-6 text-white rounded-xl max-w-md mx-auto mt-10 relative">
       
       {/* Duolingo bird */}
       <img src="/duolingo-bird.svg" alt="Duolingo" className="w-16 h-16 mb-4" />

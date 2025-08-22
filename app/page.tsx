@@ -30,7 +30,7 @@ function Landing() {
       <div className="min-h-screen flex items-center justify-center bg-slate-50">
         <div className="flex items-center gap-3">
           <div className="w-8 h-8 border-4 border-blue-600 border-t-transparent rounded-full animate-spin"></div>
-          <span className="text-lg font-medium text-slate-700">Stupid Captcha...</span>
+          <span className="text-lg font-medium text-slate-700">Loading Stupid Captcha...</span>
         </div>
       </div>
     );
@@ -116,31 +116,33 @@ function Landing() {
           )}
         </div>
 
-        <button
-          className="px-3 py-3 cursor-pointer bg-white"
-          onClick={() => setCaptchaModalOpen(true)}
-        >
-          {/* captcha modal trigger */}
-        </button>
+        <div
+  onClick={() => !captchaCompleted && setCaptchaModalOpen(true)}
+  className={`w-10 h-10 border-2 rounded-md flex items-center justify-center cursor-pointer transition
+    ${captchaCompleted ? "bg-green-100 border-green-500 text-green-700" : "bg-white border-gray-400"}`}
+>
+  {captchaCompleted && "✔"}
+</div>
 
-        <button
-          type="button"
-          onClick={handleEmailSignIn}
-          disabled={loading || !captchaCompleted}
-          className="w-full bg-purple-600 hover:bg-purple-700 text-white py-2 px-4 rounded-lg font-medium transition disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
-        >
-          {!captchaCompleted ? "Complete Captcha" : "Sign in"}
-        </button>
+{/* Sign-in button */}
+<button
+  type="button"
+  onClick={handleEmailSignIn}
+  disabled={loading || !captchaCompleted}
+  className="w-full bg-purple-600 hover:bg-purple-700 text-white py-2 px-4 rounded-lg font-medium transition disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer mt-2"
+>
+  Sign in
+</button>
       </div>
-        {captchaModalOpen && <CaptchaModal onclose={() => setCaptchaModalOpen(false)} />}
-      <div className="text-center mt-6 w-full">
-        <p className="text-white text-sm">
-          Need advice?{" "}
-          <Link href="/advice" className="text-purple-600 hover:text-purple-500 underline">
-            Sign up
-          </Link>
-        </p>
-      </div>
+      {captchaModalOpen && (
+  <CaptchaModal
+  onclose={() => setCaptchaModalOpen(false)}
+  onComplete={() => {
+    setCaptchaCompleted(true); // enable sign-in
+    setCaptchaModalOpen(false); // close modal
+  }}
+/>
+)}
     </div>
   );
 }

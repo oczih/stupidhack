@@ -49,7 +49,7 @@ export default function ReactionCaptcha({ onComplete }: { onComplete: () => void
   };
 
   return (
-    <div className="flex flex-col items-center justify-center p-6 bg-gray-900 text-white rounded-xl max-w-sm mx-auto mt-10">
+    <div className="flex flex-col items-center justify-center  text-white rounded-xl mx-auto">
       <h2 className="text-xl font-bold mb-4">Reaction Time Test</h2>
       <div
         onClick={handleClick}

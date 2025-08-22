@@ -1,57 +1,81 @@
 'use client'
 
 import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import CryptoCaptcha from "./StockCaptcha";
-import ChessModal from "./ChessModal"
+import ChessModal from "./ChessModal";
 import ReactionCaptcha from "./ReactionCaptcha";
 import GermanQuiz from "./GermanQuiz";
-export default function CaptchaModal({ onclose }: { onclose: () => void }) {
+import MemoryGame from "./MemoryGame";
+import MonsterTierList from "./MonsterTierlist";
+
+export default function CaptchaModal({ onclose, onComplete }: { onclose: () => void, onComplete: () => void }) {
   const [currentStep, setCurrentStep] = useState(1);
   const totalSteps = 6;
 
-  function handleClose() {
-    onclose();
-  }
   const nextStep = () => {
-    setCurrentStep(prev => Math.min(prev + 1, totalSteps));
+    if (currentStep === totalSteps) {
+      // Last step completed
+      onComplete();  // Notify parent (LandingPage) that captcha is done
+      onclose();     // Close the modal
+    } else {
+      setCurrentStep(prev => prev + 1);
+    }
   };
   const renderStep = () => {
     switch (currentStep) {
-      case 1:
-        return <div className="text-white"><CryptoCaptcha onComplete={nextStep} /></div>;
-      case 2:
-        return <div className="text-white"><ChessModal onComplete={nextStep} /></div>;
-      case 3:
-        return <div className="text-white"><ReactionCaptcha onComplete={nextStep} /></div>;
-      case 4:
-        return <div className="text-white"><GermanQuiz onComplete={nextStep} /></div>;
-      case 5:
-        return <div>Step 5</div>;
-      case 6:
-        return <div>Step 6</div>;
-      default:
-        return null;
+      case 1: return <CryptoCaptcha onComplete={nextStep} />;
+      case 2: return <ChessModal onComplete={nextStep} />;
+      case 3: return <ReactionCaptcha onComplete={nextStep} />;
+      case 4: return <GermanQuiz onComplete={nextStep} />;
+      case 5: return <MemoryGame onComplete={nextStep}/>;
+      case 6: return <MonsterTierList onComplete={nextStep}/>;
+      default: return null;
     }
   };
 
   return (
-    <div className="fixed inset-0 z-50 min-h-screen flex items-center justify-center bg-black/20 backdrop-blur-sm">
-      <div className="bg-slate-900 border border-slate-700/50 rounded-3xl shadow-2xl p-8 w-full max-w-lg relative animate-scale-in overflow-hidden">
-        {/* Gradient overlay for visual appeal */}
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/20 backdrop-blur-sm">
+      <div className="relative w-full max-w-lg p-8 bg-slate-900 border border-slate-700/50 rounded-3xl shadow-2xl overflow-hidden">
+
+        {/* Gradient overlay */}
         <div className="absolute inset-0 bg-gradient-to-br from-pink-500/5 to-purple-500/5 pointer-events-none" />
 
         {/* Close button */}
         <button
-          className="absolute cursor-pointer z-30 text-center top-4 right-4 text-gray-400 transition-colors duration-200 z-10 w-8 h-8 flex items-center justify-center rounded-full hover:bg-slate-800/70"
-          onClick={handleClose}
+          className="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-full text-gray-400 hover:bg-slate-800/70 cursor-pointer"
+          onClick={onclose}
           aria-label="Close"
         >
           ✕
         </button>
 
-        {/* Step content */}
-        <div className="min-h-[400px] relative z-10 flex items-center justify-center">
-          {renderStep()}
+        {/* Progress dots */}
+        <div className="flex justify-center mb-4 gap-2">
+          {Array.from({ length: totalSteps }).map((_, i) => (
+            <div
+              key={i}
+              className={`w-3 h-3 rounded-full ${
+                i + 1 <= currentStep ? "bg-pink-500 shadow-lg" : "bg-gray-600"
+              }`}
+            />
+          ))}
+        </div>
+
+        {/* Step content with animation */}
+        <div className="min-h-[400px] flex items-center justify-center relative">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={currentStep}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -20 }}
+              transition={{ duration: 0.4 }}
+              className="w-full"
+            >
+              {renderStep()}
+            </motion.div>
+          </AnimatePresence>
         </div>
       </div>
     </div>
