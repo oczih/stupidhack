@@ -7,31 +7,31 @@ type ChessModalProps = {
 };
 
 type Position = {
-  image: string; // path to chess image
-  options: string[]; // multiple choice
-  correct: string; // correct move
-  explanation: string; // explanation for educational purposes
+  image: string; 
+  options: string[]; 
+  correct: string; 
+  explanation: string; 
 };
 
 export default function ChessModal({ onComplete }: ChessModalProps) {
   const positions: Position[] = [
     {
       image: "/chessmove1.png",
-      options: ["Nxe5", "Qh5", "Bb5"],
-      correct: "Nxe5",
-      explanation: "Nxe5 wins material and improves White's position.",
+      options: ["Knight takes pawn", "Queen moves forward", "Bishop moves out"],
+      correct: "Knight takes pawn",
+      explanation: "This move captures an opponent’s piece safely.",
     },
     {
       image: "/chessmove2.png",
-      options: ["Ne5+", "Qf3", "Bg5"],
-      correct: "Ne5+",
-      explanation: "Ne5+ forks the Black king and queen.",
+      options: ["Knight jumps with check", "Queen moves forward", "Bishop comes out"],
+      correct: "Knight jumps with check",
+      explanation: "This move attacks the king while also threatening another important piece.",
     },
     {
       image: "/chessmove3.png",
-      options: ["Ng5", "Qf3", "Bc4"],
-      correct: "Ng5",
-      explanation: "Ng5 targets the vulnerable f7 square.",
+      options: ["Knight moves closer to king", "Queen moves forward", "Bishop moves forward"],
+      correct: "Knight moves closer to king",
+      explanation: "This move puts pressure on the area near the opponent’s king.",
     },
   ];
 
@@ -52,7 +52,7 @@ export default function ChessModal({ onComplete }: ChessModalProps) {
     setTimeout(() => {
       if (currentStep + 1 >= positions.length) {
         if (score + (option === positions[currentStep].correct ? 1 : 0) >= 2) {
-          onComplete(); // user passed
+          onComplete();
         } else {
           setCurrentStep(0);
           setScore(0);
@@ -69,13 +69,13 @@ export default function ChessModal({ onComplete }: ChessModalProps) {
 
   return (
     <div className="p-6 rounded-xl max-w-lg mx-auto text-white">
-      <h2 className="text-2xl font-bold mb-4 text-center">Chess Puzzle {currentStep + 1}</h2>
+      <h2 className="text-2xl font-bold mb-4 text-center">Choose the best move</h2>
 
       <div className="mb-6 flex justify-center">
         <div className="w-64 h-64 overflow-hidden rounded-lg border-2 border-gray-700 shadow-lg">
           <img
             src={position.image}
-            alt={`Chess Position ${currentStep + 1}`}
+            alt={`Puzzle ${currentStep + 1}`}
             className="w-full h-full object-cover"
           />
         </div>

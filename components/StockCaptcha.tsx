@@ -188,9 +188,7 @@ const drawChart = () => {
 
   return (
     <div className="graph-wrapper p-4 text-center items-center rounded-xl max-w-lg mx-auto text-white">
-      <div className="tab mb-2">
-        
-      </div>
+      <h2 className="text-xl font-bold mb-4 text-center">Invest correctly</h2>
 
       <div className="crypto-info flex justify-between mb-2">
         <div className="flex flex-row gap-2">
