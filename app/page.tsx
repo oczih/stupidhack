@@ -1,11 +1,8 @@
 'use client';
 
-import Image from "next/image";
-import { SessionProvider, useSession } from "next-auth/react";
 import { useEffect, useState } from "react";
 import { AlertCircle, Eye, EyeOff } from "lucide-react";
 import { Toaster } from "react-hot-toast";
-import Link from "next/link";
 import CaptchaModal from "@/components/CaptchaModal";
 import { useRouter } from "next/navigation";
 

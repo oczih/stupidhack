@@ -39,7 +39,7 @@ export default function SuccessPage() {
           localStorage.removeItem("loggedIn");
           router.push("/"); // log out
         }}
-        className="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg"
+        className="bg-red-600 cursor-pointer hover:bg-red-700 text-white px-4 py-2 rounded-lg"
       >
         Log out
       </button>
