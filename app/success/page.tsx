@@ -5,17 +5,18 @@ import { useRouter } from "next/navigation";
 
 export default function SuccessPage() {
   const router = useRouter();
-  const [mounted, setMounted] = useState(false);
+  const [checkingLogin, setCheckingLogin] = useState(true);
 
   useEffect(() => {
-    setMounted(true);
     const loggedIn = localStorage.getItem("loggedIn");
     if (!loggedIn) {
-      router.push("/"); // go back to login
+      router.replace("/"); // immediately redirect
+    } else {
+      setCheckingLogin(false); // logged in, stop checking
     }
   }, [router]);
 
-  if (!mounted) {
+  if (checkingLogin) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-slate-50">
         <div className="flex items-center gap-3">
